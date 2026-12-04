@@ -6,8 +6,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import MetaPixel from "@/components/meta-pixel"
 import app from "@/config/app"
 import { addMetadata } from "@/lib/utils"
-import { NextIntlClientProvider } from 'next-intl';
-import {routing} from '@/lib/i18n/routing';
+import { NextIntlClientProvider } from "next-intl"
+import { routing } from "@/lib/i18n/routing"
 import { getLocale, getTranslations } from "next-intl/server"
 
 const circe = localFont({
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 }
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({locale}));
+  return routing.locales.map((locale) => ({ locale }))
 }
 
 export default async function RootLayout({
@@ -60,7 +60,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const locale = await getLocale();
+  const locale = await getLocale()
 
   return (
     <html lang={locale} className={`${circe.variable} font-sans antialiased`}>
