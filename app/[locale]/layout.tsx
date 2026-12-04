@@ -1,4 +1,4 @@
-import "./globals.css"
+import "../globals.css"
 import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/react"
@@ -6,22 +6,26 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import MetaPixel from "@/components/meta-pixel"
 import app from "@/config/app"
 import { addMetadata } from "@/lib/utils"
+import { NextIntlClientProvider } from 'next-intl';
+import {routing} from '@/lib/i18n/routing';
+import { getLocale, getTranslations } from "next-intl/server"
+
 const circe = localFont({
   src: [
     {
-      path: "../public/fonts/Circe-Bold.woff",
+      path: "../../public/fonts/Circe-Bold.woff",
       weight: "700",
     },
     {
-      path: "../public/fonts/Circe-Regular.woff",
+      path: "../../public/fonts/Circe-Regular.woff",
       weight: "400",
     },
     {
-      path: "../public/fonts/Circe-Light.woff",
+      path: "../../public/fonts/Circe-Light.woff",
       weight: "300",
     },
     {
-      path: "../public/fonts/Circe-ExtraLight.woff",
+      path: "../../public/fonts/Circe-ExtraLight.woff",
       weight: "100",
     },
   ],
@@ -47,15 +51,21 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({locale}));
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const locale = await getLocale();
+
   return (
-    <html lang="uk" className={`${circe.variable} font-sans antialiased`}>
+    <html lang={locale} className={`${circe.variable} font-sans antialiased`}>
       <body>
-        {children}
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <MetaPixel />
         <SpeedInsights />
         <Analytics />

@@ -14,7 +14,7 @@ export default function Hero({ project }: { project: Project }) {
           alt={addMetadata(project.title)}
           width="1440"
           height="748"
-          priority={true}
+          loading="eager"
           className="absolute inset-0 -z-10 h-full w-full object-cover brightness-[.3]"
         />
         <Container className="pt-52 pb-72 md:pt-28 md:pb-32 xl:pt-56 xl:pb-72">
