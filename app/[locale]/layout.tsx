@@ -8,7 +8,7 @@ import app from "@/config/app"
 import { addMetadata } from "@/lib/utils"
 import { NextIntlClientProvider } from "next-intl"
 import { routing } from "@/lib/i18n/routing"
-import { getLocale, getTranslations } from "next-intl/server"
+import { getLocale } from "next-intl/server"
 
 const circe = localFont({
   src: [
