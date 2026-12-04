@@ -3,7 +3,9 @@
 import { Dialog, DialogPanel } from "@headlessui/react"
 import { useState } from "react"
 import Icon from "./icon"
-import Link from "next/link"
+import NextLink from "next/link"
+import { Link } from "@/lib/i18n/navigation"
+import LanguageSelector from "./language-selector"
 import Logo from "./logo"
 import SocialIcons from "./social-icons"
 import { Navigation } from "@/lib/definitions"
@@ -55,13 +57,14 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
               {item.name}
             </Link>
           ))}
-          <Link
+          <NextLink
             href={"tel:" + removeWhitespaces(company.phone)}
             className={`flex gap-2 text-sm font-bold whitespace-nowrap ${isDark ? "text-[#333]" : "text-white"}`}
           >
             <Icon name="phone" width={18} height={18} />
             {company.phone}
-          </Link>
+          </NextLink>
+          <LanguageSelector isDark={isDark} />
         </div>
       </nav>
       <Dialog
@@ -97,12 +100,13 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
                   {item.name}
                 </Link>
               ))}
-              <Link
+              <NextLink
                 href={"tel:" + removeWhitespaces(company.phone)}
                 className="block px-3 py-2 text-center text-2xl font-normal text-[#f2f2f2] hover:underline"
               >
                 {company.phone}
-              </Link>
+              </NextLink>
+              <LanguageSelector className="justify-center px-3 py-2 text-2xl font-normal" />
               <SocialIcons className="mt-2 flex justify-center gap-7 px-3 py-6 text-[#f2f2f2]" />
             </div>
           </div>
