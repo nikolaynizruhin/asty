@@ -16,8 +16,9 @@ export default function Icon({
       width={width}
       height={height}
       fill="currentColor"
+      aria-hidden="true"
     >
-      <use xlinkHref={`/images/bootstrap-icons.svg#${name}`} />
+      <use href={`/images/bootstrap-icons.svg#${name}`} />
     </svg>
   )
 }

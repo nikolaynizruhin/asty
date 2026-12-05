@@ -70,6 +70,7 @@ function ContactDetail({ contact }: { contact: ContactInterface }) {
       <a
         href={contact.href}
         target={contact.target}
+        rel={contact.target === "_blank" ? "noopener noreferrer" : undefined}
         className="text-sm text-white"
       >
         {contact.text}

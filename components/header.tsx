@@ -3,7 +3,6 @@
 import { Dialog, DialogPanel } from "@headlessui/react"
 import { useState } from "react"
 import Icon from "./icon"
-import NextLink from "next/link"
 import { Link } from "@/lib/i18n/navigation"
 import LanguageSelector from "./language-selector"
 import Logo from "./logo"
@@ -58,13 +57,13 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
               {t(item.key)}
             </Link>
           ))}
-          <NextLink
+          <a
             href={"tel:" + removeWhitespaces(company.phone)}
             className={`flex gap-2 text-sm font-bold whitespace-nowrap ${isDark ? "text-[#333]" : "text-white"}`}
           >
             <Icon name="phone" width={18} height={18} />
             {company.phone}
-          </NextLink>
+          </a>
           <LanguageSelector isDark={isDark} />
         </div>
       </nav>
@@ -77,7 +76,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
         <DialogPanel className="fixed inset-y-0 right-0 z-20 w-full overflow-y-auto bg-[rgba(31,31,31,0.99)] px-4 py-4 sm:max-w-sm">
           <div className="flex items-center justify-between">
             <Link href="/" className="-m-1.5 p-1.5 outline-hidden">
-              <span className="sr-only">ASTY</span>
+              <span className="sr-only">{app.name}</span>
               <Logo />
             </Link>
             <button
@@ -101,12 +100,12 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
                   {t(item.key)}
                 </Link>
               ))}
-              <NextLink
+              <a
                 href={"tel:" + removeWhitespaces(company.phone)}
                 className="block px-3 py-2 text-center text-2xl font-normal text-[#f2f2f2] hover:underline"
               >
                 {company.phone}
-              </NextLink>
+              </a>
               <LanguageSelector className="justify-center px-3 py-2 text-2xl font-normal" />
               <SocialIcons className="mt-2 flex justify-center gap-7 px-3 py-6 text-[#f2f2f2]" />
             </div>

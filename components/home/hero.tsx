@@ -17,7 +17,7 @@ export default function Hero() {
           alt={addMetadata(t("title"))}
           width="1440"
           height="768"
-          priority={true}
+          preload
           className="absolute inset-0 -z-10 h-full w-full object-cover brightness-50"
         />
         <Container className="py-52 md:py-24 xl:py-52">
