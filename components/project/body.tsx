@@ -6,13 +6,14 @@ import Images from "./images"
 import Pagination from "./pagination"
 import { getProjectBySlug } from "@/lib/projects"
 import { notFound } from "next/navigation"
+import { getLocale } from "next-intl/server"
 
 export default async function Body({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const project = getProjectBySlug((await params).slug)
+  const project = getProjectBySlug((await params).slug, await getLocale())
 
   if (!project) {
     notFound()

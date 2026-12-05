@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl"
+import { getLocale } from "next-intl/server"
 import Title from "@/components/title"
 import { Link } from "@/lib/i18n/navigation"
 import { Suspense } from "react"
@@ -43,7 +44,7 @@ async function ProjectList({
     notFound()
   }
 
-  const projects: Project[] = getProjectsByCategory(category)
+  const projects: Project[] = getProjectsByCategory(await getLocale(), category)
 
   return (
     <>

@@ -1,28 +1,70 @@
 import fs from "fs"
-import { Category, Image, Project, Detail } from "./definitions"
+import { hasLocale } from "next-intl"
+import {
+  Category,
+  Image,
+  Project,
+  ProjectFixture,
+  Detail,
+  Locale,
+} from "./definitions"
 import { projects } from "./fixtures"
+import { routing } from "./i18n/routing"
 import { addMetadata } from "./utils"
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug)
+function localize(project: ProjectFixture, locale: string): Project {
+  const current: Locale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale
+
+  return {
+    ...project,
+    name: project.name[current],
+    title: project.title[current],
+    description: project.description[current],
+    concept: project.concept[current],
+    overview: project.overview?.[current],
+    location: project.location[current],
+    area: project.area[current],
+    date: project.date[current],
+    style: project.style[current],
+  }
 }
 
-export function getProjectsByCategory(category?: Category): Project[] {
-  return category
-    ? projects.filter((project) => project.category === category)
-    : projects
+export function getProjectBySlug(
+  slug: string,
+  locale: string
+): Project | undefined {
+  const project = projects.find((project) => project.slug === slug)
+
+  return project && localize(project, locale)
 }
 
-export function getNextProject(project: Project): Project | undefined {
+export function getProjectsByCategory(
+  locale: string,
+  category?: Category
+): Project[] {
+  return projects
+    .filter((project) => !category || project.category === category)
+    .map((project) => localize(project, locale))
+}
+
+export function getNextProject(
+  project: Pick<Project, "id">
+): ProjectFixture | undefined {
   const lastProject = projects.at(-1)
 
-  return project === lastProject ? projects.at(0) : projects.at(project.id)
+  return project.id === lastProject?.id
+    ? projects.at(0)
+    : projects.at(project.id)
 }
 
-export function getPreviousProject(project: Project): Project | undefined {
+export function getPreviousProject(
+  project: Pick<Project, "id">
+): ProjectFixture | undefined {
   const firstProject = projects.at(0)
 
-  return project === firstProject
+  return project.id === firstProject?.id
     ? projects.at(-1)
     : projects.at(project.id - 2)
 }

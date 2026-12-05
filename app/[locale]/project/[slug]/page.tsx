@@ -20,7 +20,7 @@ export async function generateMetadata(props: {
 }): Promise<Metadata> {
   const searchParams = await props.searchParams
   const params = await props.params
-  const project = getProjectBySlug(params.slug)
+  const project = getProjectBySlug(params.slug, params.locale)
   const t = await getTranslations({
     locale: params.locale,
     namespace: "Project",

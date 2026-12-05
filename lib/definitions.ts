@@ -1,3 +1,9 @@
+import type { routing } from "./i18n/routing"
+
+export type Locale = (typeof routing.locales)[number]
+
+export type Localized = Record<Locale, string>
+
 export interface Detail {
   icon: string
   name: string
@@ -40,18 +46,31 @@ export interface Filter {
 
 export type Category = "architecture" | "interior" | "commerce"
 
-export interface Project {
+export interface ProjectFixture {
   id: number
   slug: string
-  name: string
-  title: string
-  description: string
-  concept: string
-  overview?: string
+  name: Localized
+  title: Localized
+  description: Localized
+  concept: Localized
+  overview?: Localized
   category: Category
-  location: string
-  area: string
-  date: string
-  style: string
+  location: Localized
+  area: Localized
+  date: Localized
+  style: Localized
   updatedAt: string
 }
+
+type LocalizedKey =
+  | "name"
+  | "title"
+  | "description"
+  | "concept"
+  | "location"
+  | "area"
+  | "date"
+  | "style"
+
+export type Project = Omit<ProjectFixture, LocalizedKey | "overview"> &
+  Record<LocalizedKey, string> & { overview?: string }
