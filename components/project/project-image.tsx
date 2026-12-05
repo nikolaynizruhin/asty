@@ -11,6 +11,11 @@ export default function ProjectImage({ image }: { image: ProjectImageType }) {
         src={image.src}
         width={image.width}
         height={image.height}
+        sizes={
+          image.isLandscape
+            ? "(min-width: 768px) 100vw, (min-width: 550px) 518px, 100vw"
+            : "(min-width: 768px) 50vw, (min-width: 550px) 518px, 100vw"
+        }
         alt={image.alt}
       />
     </div>

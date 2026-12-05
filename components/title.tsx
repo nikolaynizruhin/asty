@@ -3,11 +3,11 @@ export default function Title({
   className = "",
 }: {
   text: string
-  className: string
+  className?: string
 }) {
   return (
     <h1
-      className={`flex justify-between text-[12.5vw] leading-none font-bold text-black/[.02] ${className}`}
+      className={`flex justify-between text-[12.5vw] leading-none font-bold text-black/2 ${className}`}
     >
       {text.split("").map((character, index) => (
         <span key={index}>{character}</span>

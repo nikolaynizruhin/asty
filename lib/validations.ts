@@ -1,48 +1,45 @@
 import { z } from "zod"
 
-const terms = z
-  .any()
-  .refine(
-    (terms) => terms,
-    "Будь ласка, погодьтеся на обробку персональних даних, щоб відправити повідомлення."
-  )
+type Translate = (key: string) => string
 
-export const contactSchema = z.object({
-  name: z.string().min(1, {
-    error: "Поле ім’я є обов’язковим.",
-  }),
-  email: z.email({
-    error: "Введіть коректну пошту.",
-  }),
-  message: z.string().min(1, {
-    error: "Поле повідомлення є обов’язковим.",
-  }),
-  terms,
-})
+function createTerms(t: Translate) {
+  return z.any().refine((terms) => terms, t("terms"))
+}
 
-export const careerSchema = z.object({
-  name: z.string().min(1, {
-    error: "Поле ім’я є обов’язковим.",
-  }),
-  email: z.email({
-    error: "Введіть коректну пошту.",
-  }),
-  phone: z
-    .string()
-    .min(10, {
-      error: "Введіть коректний номер телефону.",
-    })
-    .optional()
-    .or(z.literal("")),
-  resume: z
-    .any()
-    .refine(
-      (file) => file?.size <= 5000000,
-      "PDF файл не повинен бути більше ніж 5 MB."
-    )
-    .refine(
-      (file) => file?.type === "application/pdf",
-      "Підтримується тільки .pdf формат."
-    ),
-  terms,
-})
+export function createContactSchema(t: Translate) {
+  return z.object({
+    name: z.string().min(1, {
+      error: t("nameRequired"),
+    }),
+    email: z.email({
+      error: t("emailInvalid"),
+    }),
+    message: z.string().min(1, {
+      error: t("messageRequired"),
+    }),
+    terms: createTerms(t),
+  })
+}
+
+export function createCareerSchema(t: Translate) {
+  return z.object({
+    name: z.string().min(1, {
+      error: t("nameRequired"),
+    }),
+    email: z.email({
+      error: t("emailInvalid"),
+    }),
+    phone: z
+      .string()
+      .min(10, {
+        error: t("phoneInvalid"),
+      })
+      .optional()
+      .or(z.literal("")),
+    resume: z
+      .any()
+      .refine((file) => file?.size <= 5000000, t("resumeSize"))
+      .refine((file) => file?.type === "application/pdf", t("resumeType")),
+    terms: createTerms(t),
+  })
+}

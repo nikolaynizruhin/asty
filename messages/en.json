@@ -1,0 +1,319 @@
+{
+  "Common": {
+    "company": "ASTI UKRAINE LLC"
+  },
+  "Meta": {
+    "title": "ASTY Interior Design Studio",
+    "summary": "ASTY is an architecture and design studio working in interior design and architecture worldwide",
+    "description": "ASTY is an architecture and design studio working in interior design and architecture worldwide ➣ Where every square meter matters",
+    "ogLocale": "en_US"
+  },
+  "Header": {
+    "projects": "Projects",
+    "about": "About us",
+    "career": "Careers",
+    "contacts": "Contacts",
+    "openMenu": "Open main menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "Footer": {
+    "disclaimer": "Legal Disclaimer",
+    "privacy": "Privacy Policy",
+    "copyright": "© {from} - {to} {company}. ALL RIGHTS RESERVED."
+  },
+  "Modal": {
+    "close": "Close"
+  },
+  "Form": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "resume": "Upload resume",
+    "submit": "SUBMIT",
+    "submitting": "SENDING...",
+    "terms": "I consent to the processing of my <link>personal data</link>"
+  },
+  "Validation": {
+    "terms": "Please consent to the processing of personal data to send the message.",
+    "nameRequired": "The name field is required.",
+    "emailInvalid": "Enter a valid email address.",
+    "messageRequired": "The message field is required.",
+    "phoneInvalid": "Enter a valid phone number.",
+    "resumeSize": "The PDF file must not be larger than 5 MB.",
+    "resumeType": "Only the .pdf format is supported."
+  },
+  "Hero": {
+    "title": "Interior design and architectural solutions by ASTY",
+    "tagline": "Where every square meter matters"
+  },
+  "About": {
+    "title": "ABOUT US",
+    "heading": "A symbiosis of creativity and pragmatism",
+    "p1": "ASTY is an architecture and design studio working in interior design and architecture worldwide. We are a team that designs and delivers the design renovation of your dreams. After ten years on the market, we realized that we no longer want to follow trends – we want to set and create them. We create with love, because every square meter matters. We have come a long and thorny road, and now we do what we truly love: we create spaces you want to live in.",
+    "p2": "Every project of ours is an individual story written between the walls. We treat interior design as art, which is why we are recognized as experts at the international level. Every one of our projects has its own story, concept and soul. We want the architecture of cities and the interior design we create to be something our descendants will be proud of. We research, design and implement design focused on comfort and aesthetics. And if you have found us, you are one step closer to the space of your dreams."
+  },
+  "Categories": {
+    "architecture": "Architecture",
+    "interior": "Interior design",
+    "commerce": "Commercial"
+  },
+  "Steps": {
+    "heading": "How we work",
+    "intro": "We love to embrace your vision, creating an elegant, original and smart way to bring your ideas to life.",
+    "items": {
+      "1": {
+        "name": "Introduction",
+        "description": "Getting acquainted and discussing your expectations and our capabilities"
+      },
+      "2": {
+        "name": "Contract signing",
+        "description": "Project cost estimate, discussion of details, signing the contract, advance payment"
+      },
+      "3": {
+        "name": "Space planning and visualizations",
+        "description": "Space measurements and concept development with a layout solution. Exchange of references and inspirations"
+      },
+      "4": {
+        "name": "Working documentation",
+        "description": "A set of drawings, selection of materials, budget discussion and signing the renovation contract"
+      },
+      "5": {
+        "name": "Renovation works and author’s supervision",
+        "description": "Start of the renovation. We oversee every stage of the renovation works while you take care of your own affairs"
+      },
+      "6": {
+        "name": "Housewarming",
+        "description": "A happy day for you! We hand over service books and all working documentation. You can move into your new home"
+      }
+    }
+  },
+  "Services": {
+    "alt": "Services",
+    "heading": "Our services",
+    "intro": "We carefully think through all the technical aspects of a project, offering modern and functional solutions that we can implement together with our partners.",
+    "items": {
+      "construction": {
+        "name": "Construction and installation works",
+        "description": "We manage the construction process, renovation and furniture production to guarantee that everything is done to the highest standard. We are available 24/7 and provide photo and video reports of the entire construction process, so you can follow every step of our team."
+      },
+      "design": {
+        "name": "Architectural and design engineering",
+        "description": "Architectural projects are developed taking into account the specifics of the site and in accordance with building codes and standards. Your vision and wishes are an essential part of the entire design process."
+      },
+      "supervision": {
+        "name": "Author’s supervision of design projects",
+        "description": "We make sure the entire renovation process runs smoothly and does not require your involvement. All current issues that arise are resolved on site by our designer, who also oversees the correct selection of materials and samples."
+      },
+      "renovation": {
+        "name": "Turnkey renovation and full furnishing",
+        "description": "On site, we make sure the design project is followed precisely and the color palette is respected. A well-established system for managing every stage allows us to meet deadlines and carry out the work without obstacles."
+      }
+    }
+  },
+  "Career": {
+    "title": "CAREERS",
+    "heading": "Become part of our team",
+    "p1": "We are always glad to have talented people on our team. Let’s grow together, look for and find unconventional solutions, follow the rhythm of the company and create an atmosphere in which you want to create every day. It is important to us that we are on the same wavelength and enjoy our work, because we believe that everyone makes a significant contribution to our projects. Each of us shares the company’s values and complements one another.",
+    "p2": "We embrace new challenges, go through difficulties together, work as a single mechanism and achieve the impossible side by side. We are growing and developing rapidly, so we are looking for friends, like-minded people and simply great professionals to join our team. If you love what you do and are ready to share your time with us, you are very welcome!",
+    "button": "LET’S GET ACQUAINTED",
+    "modalHeading": "Join our team!"
+  },
+  "Contact": {
+    "heading": "Our contacts",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "addressValue": "39 Hetman Pavlo Skoropadskyi St., Kyiv",
+    "tagline": "Together we will create a space where you want to live and create.",
+    "button": "GET IN TOUCH",
+    "modalHeading": "Write to us"
+  },
+  "Thank": {
+    "title": "THANK YOU",
+    "heading": "Thank you for your message!",
+    "text": "We will get back to you shortly"
+  },
+  "Projects": {
+    "title": "PROJECTS",
+    "filters": {
+      "all": "All",
+      "architecture": "Architecture",
+      "interior": "Interior",
+      "commerce": "Commercial"
+    },
+    "contact": {
+      "heading": "Tell us about your project!",
+      "text": "Together we will create a space where you want to live and create.",
+      "button": "WRITE TO US"
+    },
+    "meta": {
+      "default": {
+        "title": "Projects",
+        "description": "Interior design projects, architectural projects, furnishing and fit-out solutions ➣ Explore the projects of the ASTY architecture and design studio"
+      },
+      "architecture": {
+        "title": "Architectural projects and solutions",
+        "description": "Architectural projects and solutions ➣ Explore the projects of the ASTY architecture and design studio"
+      },
+      "interior": {
+        "title": "Interior design projects",
+        "description": "Interior design projects ➣ Explore the projects of the ASTY architecture and design studio"
+      },
+      "commerce": {
+        "title": "Design projects for commercial premises",
+        "description": "Interior design projects and architectural solutions for commercial premises ➣ Explore the projects of the ASTY architecture and design studio"
+      }
+    }
+  },
+  "Project": {
+    "detailsTitle": "DETAILS",
+    "concept": "Concept",
+    "followUs": "Follow us:",
+    "overview": "Description",
+    "previous": "Previous project",
+    "next": "Next project",
+    "photoAlt": "{title} - photo {number}",
+    "metaDescription": "{concept} ➤ View photos and description on the website of the ASTY architecture and design studio",
+    "details": {
+      "location": "Location",
+      "area": "Area",
+      "date": "Completion time",
+      "architectureStyle": "Architectural style",
+      "designStyle": "Design style"
+    }
+  },
+  "ContactPage": {
+    "title": "Contacts",
+    "description": "On this page you can find the contact details of the ASTY architecture and design studio"
+  },
+  "Disclaimer": {
+    "title": "Legal Disclaimer",
+    "description": "The owner of the website https://www.asty.com.ua is ASTI UKRAINE LLC (EDRPOU code 43976362), which administers this website. More details at www.asty.com.ua",
+    "p1": "The owner of the website <strong>https://www.asty.com.ua</strong> is <strong>ASTI UKRAINE LLC</strong> (EDRPOU code 43976362), which administers this website. ASTI UKRAINE LLC provides free access to this website for everyone. The rights to all logos, trademarks, texts, names, content, photographs and images, and other intellectual property rights in the information contained on the website, belong to ASTI UKRAINE LLC and are protected by the laws of Ukraine. This does not apply where specific information belongs to third parties, which must be expressly stated in the text.",
+    "p2": "You agree to comply with the rights and restrictions adopted on this website.",
+    "p3": "The information on the website may be used for informational (non-commercial) purposes only. Any commercial use without the prior written permission of the owner is prohibited.",
+    "p4": "If you need permission to use information from the website or to link to it from your website, simply contact us at: office@asty.com.ua",
+    "p5": "The website https://www.asty.com.ua may contain links to other websites. ASTI UKRAINE LLC is not responsible for the availability or content of third-party websites that are in any way connected with the website https://www.asty.com.ua."
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "description": "The Privacy Policy establishes the procedure for obtaining, storing, processing, using and disclosing the personal data of users of the website asty.com.ua",
+    "intro": {
+      "p1": "The Privacy Policy establishes the procedure for obtaining, storing, processing, using and disclosing the personal data of users of the website asty.com.ua. Personal data of website users, provided when registering via the feedback form on the website and while using the website, is received by <strong>ASTI UKRAINE LLC</strong> (EDRPOU code 43976362), which owns the website asty.com.ua.",
+      "p2": "This Privacy Policy describes how ASTY handles personal information and protects your privacy. This policy may be amended from time to time. When the Privacy Policy is amended, ASTY notifies the user by publishing the new version of the Privacy Policy on the website asty.com.ua. We recommend that visitors and users of our website review the Privacy Policy regularly.",
+      "p3": "The terms of this Privacy Policy, as currently in force, apply to all personal information that we receive and store, defined as any information that identifies the person to whom it relates, or information that can be used to identify, contact or locate such a person."
+    },
+    "consent": {
+      "title": "CONSENT",
+      "text": "By using our website, the user agrees to our Privacy Policy and accepts its terms. If the user does not agree with the terms of the Privacy Policy, the user must stop using the website."
+    },
+    "definitions": {
+      "title": "1. DEFINITIONS OF CONCEPTS AND TERMS",
+      "asty": "<strong>ASTY</strong> - ASTI UKRAINE LLC (EDRPOU code 43976362);",
+      "website": "<strong>website</strong> — a web page located on the Internet at: asty.com.ua;",
+      "confidentiality": "<strong>confidentiality of personal data</strong> – a requirement binding on ASTY not to disclose the user’s personal data without the user’s consent or another lawful basis;",
+      "user": "<strong>user</strong> — a person who has submitted personal data by registering with or using the services on the website;",
+      "provision": "<strong>provision of personal data</strong> - actions aimed at disclosing personal data to a specific person or a specific group of persons;",
+      "processing": "<strong>processing of personal data</strong> - any action (operation) or set of actions (operations) performed on personal data, with or without the use of automated means, including collection, recording, systematization, accumulation, storage, clarification (updating, modification), retrieval, use, transfer (distribution, provision, access);",
+      "personalData": "<strong>personal data</strong> - any information relating directly or indirectly to a specific or identifiable natural person (the data subject/user) who is identified or can be identified;",
+      "distribution": "<strong>distribution of personal data</strong> - actions aimed at disclosing personal data to an indefinite group of persons (transfer of personal data) or at making personal data available to an unlimited group of persons, including publication of personal data in the mass media, posting in information and telecommunication networks, or providing access to personal data in any other way.",
+      "feedbackForm": "<strong>feedback form</strong> – a special form in which the user, when registering, enters their personal data in order to pass it to ASTY."
+    },
+    "collection": {
+      "title": "2. COLLECTION OF PERSONAL INFORMATION",
+      "intro": "When you leave your contact details for ASTY in the feedback form, we may receive the following personal information from you:",
+      "contacts": "<strong>contact details</strong> (your name, phone number, email address);",
+      "payment": "<strong>payment details</strong> (card number, expiration date and type, billing address);",
+      "profile": "<strong>profile data</strong>, including your username and password, and information about your purchases and materials.",
+      "consent": "The transfer of personal data by the user to ASTY through the feedback form means the user’s consent to the transfer and processing of their personal data, and to its inclusion in the sources of personal data of ASTY users."
+    },
+    "principles": {
+      "title": "3. PRINCIPLES AND CONDITIONS OF PERSONAL DATA PROCESSING",
+      "subtitle": "3.1. PRINCIPLES OF PERSONAL DATA PROCESSING",
+      "intro": "The processing of users’ personal data at ASTY is based on the following principles:",
+      "items": {
+        "1": "lawfulness and fairness;",
+        "2": "limiting the processing of personal data to the achievement of specific, predetermined and lawful purposes;",
+        "3": "not allowing the processing of personal data that is incompatible with the purposes of its collection;",
+        "4": "not allowing the merging of databases containing personal data that is processed for purposes incompatible with each other;",
+        "5": "processing only the personal data that corresponds to the purposes of its processing;",
+        "6": "ensuring that the content and scope of the processed personal data correspond to the stated purposes of processing;",
+        "7": "ensuring the accuracy, sufficiency and relevance of personal data in relation to the purposes of processing;",
+        "8": "destroying or anonymizing personal data once the purposes of its processing have been achieved or when there is no longer a need to achieve those purposes."
+      }
+    },
+    "conditions": {
+      "subtitle": "3.2. CONDITIONS OF PERSONAL DATA PROCESSING",
+      "intro": "ASTY processes users’ personal data if at least one of the following conditions is met:",
+      "items": {
+        "1": "the processing of personal data is carried out with the user’s consent to the processing of their personal data;",
+        "2": "the processing of personal data is necessary to achieve the purposes provided for by an international treaty of Ukraine or by law, and to exercise and perform the functions, powers and duties assigned to the operator by the legislation of Ukraine;",
+        "3": "the processing of personal data is necessary for the administration of justice, the enforcement of a court decision or of an act of another body or official that is subject to enforcement in accordance with the Law of Ukraine “On Enforcement Proceedings”;",
+        "4": "the processing of personal data is necessary for the performance of a contract to which the data subject is a party, beneficiary or guarantor, as well as for entering into a contract on the initiative of the data subject or a contract under which the data subject will be a beneficiary or guarantor;",
+        "5": "the processing of personal data is necessary for the exercise of the rights and legitimate interests of ASTY or third parties, or for the achievement of socially significant goals, provided that the rights and freedoms of the data subject are not violated;",
+        "6": "the personal data processed is subject to publication or mandatory disclosure in accordance with the law."
+      }
+    },
+    "confidentiality": {
+      "subtitle": "3.3. CONFIDENTIALITY OF PERSONAL DATA",
+      "p1": "The user’s personal data is not transferred to any third parties, except in cases expressly provided for by this Privacy Policy and the applicable legislation of Ukraine.",
+      "p2": "ASTY and other persons who have been given access to personal data are obliged not to disclose it to third parties and not to distribute personal data without the user’s consent, unless otherwise provided by the applicable legislation of Ukraine."
+    },
+    "sources": {
+      "subtitle": "3.4. PUBLICLY AVAILABLE SOURCES OF PERSONAL DATA",
+      "p1": "For information support purposes, ASTY may create sources of personal data of ASTY users, including directories and address books. With the user’s consent, the sources of personal data of ASTY may include their surname, first name, patronymic, date and place of birth, position, contact phone numbers, email address and other personal data provided by the user.",
+      "p2": "Information about the user must be removed from the sources of personal data at any time at the user’s request or by decision of a court or other authorized state bodies."
+    },
+    "usage": {
+      "title": "4. HOW YOUR PERSONAL INFORMATION IS USED",
+      "p1": "ASTY receives your information in order to provide you with services. We do not sell, rent or otherwise provide information that allows your identity to be established to third parties, other than as described in this Privacy Policy.",
+      "intro": "ASTY may use this information for the following purposes:",
+      "items": {
+        "1": "processing your questions; registering your rights to technical support (if any) or other benefits; responding to requests; administering your account;",
+        "2": "sending you the product information you have requested;",
+        "3": "informing you about special offers and services from ASTY;",
+        "4": "managing promotions in which you take part and notifying you of the results;",
+        "5": "conducting research and development in the field of products/services, as well as offers and services;",
+        "6": "meeting your personal requests and preparing services and offers individually for you."
+      }
+    },
+    "security": {
+      "title": "5. SECURITY OF PERSONAL DATA",
+      "text": "The security of personal data processed by ASTY is ensured by implementing the legal, organizational and technical measures necessary to meet the requirements of legislation on personal data protection."
+    },
+    "retention": {
+      "title": "6. PERSONAL DATA RETENTION PERIOD",
+      "p1": "Personal data is stored for no longer than is necessary for the purposes of its processing.",
+      "p2": "The user’s personal data is destroyed at the user’s own wish on the basis of their request, as well as in other cases provided for by the legislation of Ukraine. The user’s personal data may also be deleted at the initiative of ASTY without giving reasons."
+    },
+    "rights": {
+      "title": "7. USER RIGHTS",
+      "intro": "As a user, you have the right to:",
+      "items": {
+        "1": "know about the sources of collection and the location of your personal data, the purpose of its processing and the location of ASTY, or to give an appropriate instruction to authorized persons to obtain this information, except in cases established by the Law of Ukraine “On Personal Data Protection”;",
+        "2": "receive information about the conditions of access to personal data, in particular information about third parties to whom their personal data is transferred;",
+        "3": "access your personal data;",
+        "4": "receive, no later than thirty calendar days from the date of receipt of a request, except in cases provided for by the Law of Ukraine “On Personal Data Protection”, a response as to whether your personal data is being processed, and receive the content of such personal data;",
+        "5": "submit a reasoned objection to ASTY against the processing of your personal data;",
+        "6": "submit a reasoned request to ASTY to change or destroy your personal data if the data is processed unlawfully or is inaccurate;",
+        "7": "protect your personal data from unlawful processing and from accidental loss, destruction or damage resulting from deliberate concealment, failure to provide it or its untimely provision, and protect yourself from the provision of information that is inaccurate or damages your honor, dignity and business reputation;",
+        "8": "file complaints about the processing of your personal data with the Ukrainian Parliament Commissioner for Human Rights or with a court;",
+        "9": "apply legal remedies in the event of a violation of the applicable legislation of Ukraine on personal data protection;",
+        "10": "make reservations restricting the right to process your personal data when giving consent;",
+        "11": "withdraw consent to the processing of personal data;",
+        "12": "know the mechanism of automatic processing of personal data;",
+        "13": "be protected from an automated decision that has legal consequences for you."
+      }
+    },
+    "cookies": {
+      "title": "8. RULES FOR THE USE OF COOKIES",
+      "text": "The user is informed that the website uses cookies. These are small files sent to the user’s device (computer, laptop, tablet, smartphone, etc.) to make it easier to navigate the website and to collect statistics. The user can disable cookies by selecting this option in their browser settings."
+    },
+    "final": {
+      "title": "9. FINAL PROVISIONS",
+      "text": "Other rights and obligations of ASTY as a personal data operator are determined by the applicable legislation of Ukraine in the field of personal data."
+    }
+  }
+}

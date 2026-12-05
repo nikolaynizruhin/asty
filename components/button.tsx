@@ -1,5 +1,3 @@
-"use client"
-
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: string
   className?: string
@@ -10,16 +8,17 @@ export default function Button({
   children,
   className = "",
   isDark = false,
+  type = "button",
   ...props
 }: ButtonProps) {
   const classes = `${
     isDark
       ? "border-white text-white hover:text-black hover:bg-white"
       : "border-black text-black hover:text-white hover:bg-black"
-  } border py-3 xl:py-4 text-[11px] text-xs text-center tracking-wider outline-hidden font-semibold w-[200px] xl:w-[260px] ${className}`
+  } w-50 border py-3 text-center text-xs font-semibold tracking-wider outline-hidden xl:w-65 xl:py-4 ${className}`
 
   return (
-    <button className={classes} {...props}>
+    <button type={type} className={classes} {...props}>
       {children}
     </button>
   )

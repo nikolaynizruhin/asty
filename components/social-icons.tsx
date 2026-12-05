@@ -10,11 +10,11 @@ export default function SocialIcons({
 }) {
   return (
     <div className={className}>
-      <a href={company.instagram}>
+      <a href={company.instagram} target="_blank" rel="noopener noreferrer">
         <span className="sr-only">Instagram</span>
         <Icon name="instagram" width={size} height={size} />
       </a>
-      <a href={company.facebook}>
+      <a href={company.facebook} target="_blank" rel="noopener noreferrer">
         <span className="sr-only">Facebook</span>
         <Icon name="facebook" width={size} height={size} />
       </a>

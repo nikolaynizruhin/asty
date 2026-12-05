@@ -13,7 +13,7 @@ export default function Heading({
 
   return (
     <Component
-      className={`text-[28px] leading-[33px] font-bold md:text-4xl ${isDark ? "text-black" : "text-white"} ${className}`}
+      className={`text-[28px] leading-8.25 font-bold md:text-4xl ${isDark ? "text-black" : "text-white"} ${className}`}
     >
       {children}
     </Component>

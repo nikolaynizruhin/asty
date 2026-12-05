@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import Modal from "@/components/modal"
 import Input from "@/components/input"
 import { DialogTitle } from "@headlessui/react"
@@ -19,6 +20,8 @@ export default function ContactModal({
   setOpen: (open: boolean) => void
   setOpenThank: (open: boolean) => void
 }) {
+  const t = useTranslations()
+  const locale = useLocale()
   const [state, action] = useActionState(sendContactEmail, {
     success: false,
     errors: {},
@@ -29,27 +32,28 @@ export default function ContactModal({
   return (
     <Modal open={open} setOpen={setOpen}>
       <form action={action}>
+        <input type="hidden" name="locale" value={locale} />
         <DialogTitle as="div">
           <Heading className="mb-9 md:max-w-87.5 xl:mb-20">
-            Напишіть нам
+            {t("Contact.modalHeading")}
           </Heading>
         </DialogTitle>
         <div className="grid grid-cols-1 gap-x-10 gap-y-7 md:mr-6 md:grid-cols-2 xl:mr-24 xl:gap-x-40">
           <Input
             name="name"
-            label="Імʼя"
+            label={t("Form.name")}
             required
             errors={state.errors?.name}
           />
           <Input
             name="message"
-            label="Повідомлення"
+            label={t("Form.message")}
             required
             errors={state.errors?.message}
           />
           <Input
             name="email"
-            label="Пошта"
+            label={t("Form.email")}
             required
             errors={state.errors?.email}
           />

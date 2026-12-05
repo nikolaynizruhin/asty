@@ -1,33 +1,43 @@
 import { Suspense } from "react"
+import { getTranslations } from "next-intl/server"
 import DynamicMarker from "@/components/dynamic-marker"
 import Footer from "@/components/footer"
 import Body, { Skeleton } from "@/components/project/body"
 import { projects } from "@/lib/fixtures"
 import { getProjectBySlug } from "@/lib/projects"
 import type { Metadata } from "next"
-import { addRobots, getSentence } from "@/lib/utils"
+import {
+  addRobots,
+  getAlternates,
+  getLocalizedUrl,
+  getSentence,
+} from "@/lib/utils"
 import app from "@/config/app"
 import Contact from "@/components/contact"
 export async function generateMetadata(props: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
   searchParams: Promise<object>
 }): Promise<Metadata> {
   const searchParams = await props.searchParams
   const params = await props.params
-  const project = getProjectBySlug(params.slug)
+  const project = getProjectBySlug(params.slug, params.locale)
+  const t = await getTranslations({
+    locale: params.locale,
+    namespace: "Project",
+  })
+
+  const href = `/project/${project?.slug}`
 
   const metadata: Metadata = {
     title: project?.title,
-    description:
-      getSentence(project?.concept ?? "") +
-      " ➤ Дивитися фото та опис на сайті архітектурно-дизайнерського бюро ASTY",
-    alternates: {
-      canonical: `${app.url}/project/${project?.slug}`,
-    },
+    description: t("metaDescription", {
+      concept: getSentence(project?.concept ?? ""),
+    }),
+    alternates: getAlternates(params.locale, href),
     openGraph: {
       title: project?.title,
       description: getSentence(project?.concept ?? ""),
-      url: `${app.url}/project/${project?.slug}`,
+      url: getLocalizedUrl(params.locale, href),
       images: [
         { url: app.url + "/images/projects/" + project?.slug + "/hero.jpg" },
       ],

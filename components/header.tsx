@@ -3,22 +3,24 @@
 import { Dialog, DialogPanel } from "@headlessui/react"
 import { useState } from "react"
 import Icon from "./icon"
-import Link from "next/link"
+import { Link } from "@/lib/i18n/navigation"
+import LanguageSelector from "./language-selector"
 import Logo from "./logo"
 import SocialIcons from "./social-icons"
-import { Navigation } from "@/lib/definitions"
+import { useTranslations } from "next-intl"
 import app from "@/config/app"
 import company from "@/config/company"
 import { removeWhitespaces } from "@/lib/utils"
 
-const navigation: Navigation[] = [
-  { name: "Проєкти", href: "/projects" },
-  { name: "Про нас", href: "/#about" },
-  { name: "Кар’єра", href: "/#career" },
-  { name: "Контакти", href: "/contact" },
-]
+const navigation = [
+  { key: "projects", href: "/projects" },
+  { key: "about", href: "/#about" },
+  { key: "career", href: "/#career" },
+  { key: "contacts", href: "/contact" },
+] as const
 
 export default function Header({ isDark = false }: { isDark?: boolean }) {
+  const t = useTranslations("Header")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const close = () => setMobileMenuOpen(false)
   const open = () => setMobileMenuOpen(true)
@@ -41,7 +43,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
             className={`-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 ${isDark ? "text-[#333]" : "text-[#f2f2f2]"}`}
             onClick={open}
           >
-            <span className="sr-only">Open main menu</span>
+            <span className="sr-only">{t("openMenu")}</span>
             <Icon name="list" width={30} height={30} />
           </button>
         </div>
@@ -52,16 +54,17 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
               href={item.href}
               className={`text-sm font-bold whitespace-nowrap ${isDark ? "text-[#333]" : "text-white"}`}
             >
-              {item.name}
+              {t(item.key)}
             </Link>
           ))}
-          <Link
+          <a
             href={"tel:" + removeWhitespaces(company.phone)}
             className={`flex gap-2 text-sm font-bold whitespace-nowrap ${isDark ? "text-[#333]" : "text-white"}`}
           >
             <Icon name="phone" width={18} height={18} />
             {company.phone}
-          </Link>
+          </a>
+          <LanguageSelector isDark={isDark} />
         </div>
       </nav>
       <Dialog
@@ -70,10 +73,10 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
         onClose={setMobileMenuOpen}
       >
         <div className="fixed inset-0 z-20" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-20 w-full overflow-y-auto bg-[rgba(31,31,31,0.99)] px-4 py-4 sm:max-w-sm">
+        <DialogPanel className="fixed inset-y-0 right-0 z-20 w-full overflow-y-auto bg-[#1f1f1f]/99 px-4 py-4 sm:max-w-sm">
           <div className="flex items-center justify-between">
             <Link href="/" className="-m-1.5 p-1.5 outline-hidden">
-              <span className="sr-only">ASTY</span>
+              <span className="sr-only">{app.name}</span>
               <Logo />
             </Link>
             <button
@@ -81,7 +84,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
               className="-m-2.5 rounded-md p-2.5 text-[#f2f2f2]"
               onClick={close}
             >
-              <span className="sr-only">Close menu</span>
+              <span className="sr-only">{t("closeMenu")}</span>
               <Icon name="x-lg" width={24} height={24} />
             </button>
           </div>
@@ -94,15 +97,16 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
                   onClick={close}
                   className="block px-3 py-2 text-center text-2xl font-normal text-[#f2f2f2] hover:underline"
                 >
-                  {item.name}
+                  {t(item.key)}
                 </Link>
               ))}
-              <Link
+              <a
                 href={"tel:" + removeWhitespaces(company.phone)}
                 className="block px-3 py-2 text-center text-2xl font-normal text-[#f2f2f2] hover:underline"
               >
                 {company.phone}
-              </Link>
+              </a>
+              <LanguageSelector className="justify-center px-3 py-2 text-2xl font-normal" />
               <SocialIcons className="mt-2 flex justify-center gap-7 px-3 py-6 text-[#f2f2f2]" />
             </div>
           </div>

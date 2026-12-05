@@ -1,9 +1,23 @@
 "use server"
 
 import sendEmail from "./mail"
-import { careerSchema, contactSchema } from "./validations"
+import { createCareerSchema, createContactSchema } from "./validations"
 import { getBuffer } from "./utils"
 import { z } from "zod"
+import { hasLocale } from "next-intl"
+import { getTranslations } from "next-intl/server"
+import { routing } from "./i18n/routing"
+
+// Root params are not available in Server Actions, so the locale
+// is submitted with the form.
+async function getValidationTranslations(formData: FormData) {
+  const locale = formData.get("locale")
+
+  return getTranslations({
+    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
+    namespace: "Validation",
+  })
+}
 
 export type ContactState = {
   errors?: {
@@ -19,7 +33,8 @@ export async function sendContactEmail(
   prevState: ContactState,
   formData: FormData
 ) {
-  const validatedFields = contactSchema.safeParse({
+  const t = await getValidationTranslations(formData)
+  const validatedFields = createContactSchema(t).safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     message: formData.get("message"),
@@ -60,7 +75,8 @@ export async function sendCareerEmail(
   prevState: CareerState,
   formData: FormData
 ) {
-  const validatedFields = careerSchema.safeParse({
+  const t = await getValidationTranslations(formData)
+  const validatedFields = createCareerSchema(t).safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone"),

@@ -1,6 +1,7 @@
 "use client"
 
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react"
+import { useTranslations } from "next-intl"
 import Icon from "./icon"
 
 export default function Modal({
@@ -12,11 +13,13 @@ export default function Modal({
   children: React.ReactNode
   setOpen: (open: boolean) => void
 }) {
+  const t = useTranslations("Modal")
+
   return (
     <Dialog className="relative z-20" open={open} onClose={setOpen}>
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-[rgba(31,31,31,0.96)] transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
+        className="fixed inset-0 bg-[#1f1f1f]/96 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
       />
       <div className="fixed inset-0 z-20 w-screen overflow-y-auto">
         <div className="flex min-h-full items-center justify-center text-center">
@@ -30,7 +33,7 @@ export default function Modal({
                 className="text-white outline-hidden"
                 onClick={() => setOpen(false)}
               >
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{t("close")}</span>
                 <Icon
                   className="size-4 md:size-6"
                   name="x-lg"
