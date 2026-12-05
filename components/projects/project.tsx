@@ -14,7 +14,7 @@ export default function Project({ project }: { project: ProjectType }) {
         {project.name}
       </h2>
       <Image
-        className="aspect-325/232 w-full object-cover brightness-[.8] transition-all duration-300 ease-in group-hover:brightness-[0.3]"
+        className="aspect-325/232 w-full object-cover brightness-80 transition-all duration-300 ease-in group-hover:brightness-30"
         src={`/images/projects/${project.slug}/hero.jpg`}
         width="325"
         height="232"

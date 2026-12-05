@@ -15,7 +15,7 @@ export default function Content({
       <Header isDark />
       <div className="bg-white py-24 md:py-28 xl:py-56">
         <Container>
-          <Heading as="h1" className="max-w-[250px]" isDark>
+          <Heading as="h1" className="max-w-62.5" isDark>
             {title}
           </Heading>
           <div className="mt-7 text-sm font-light text-[#666] md:mt-10 xl:mt-5 xl:text-base">

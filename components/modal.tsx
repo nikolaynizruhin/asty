@@ -19,7 +19,7 @@ export default function Modal({
     <Dialog className="relative z-20" open={open} onClose={setOpen}>
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-[rgba(31,31,31,0.96)] transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
+        className="fixed inset-0 bg-[#1f1f1f]/96 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
       />
       <div className="fixed inset-0 z-20 w-screen overflow-y-auto">
         <div className="flex min-h-full items-center justify-center text-center">

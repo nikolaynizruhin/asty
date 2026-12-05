@@ -26,7 +26,7 @@ export default function Categories() {
   const t = useTranslations("Categories")
 
   return (
-    <div className="mx-auto grid max-w-xl auto-rows-fr grid-cols-1 md:max-w-none md:grid-cols-3 lg:max-w-none">
+    <div className="mx-auto grid max-w-xl auto-rows-fr grid-cols-1 md:max-w-none md:grid-cols-3">
       {categories.map((category, index) => (
         <Category
           key={index}
@@ -47,7 +47,7 @@ function Category({ category }: { category: CategoryLink }) {
           height="1280"
           alt={addMetadata(category.name)}
           loading="eager"
-          className="absolute inset-0 -z-10 h-full w-full object-cover brightness-[.3]"
+          className="absolute inset-0 -z-10 h-full w-full object-cover brightness-30"
         />
         <h3 className="text-[28px] leading-8.25 font-bold text-white md:text-center md:text-2xl xl:text-4xl">
           {category.name}
