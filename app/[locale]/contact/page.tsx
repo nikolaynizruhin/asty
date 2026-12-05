@@ -2,14 +2,20 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import ContactSection from "@/components/contact"
 import { Metadata } from "next"
-import app from "@/config/app"
-export const metadata: Metadata = {
-  title: "Контакти",
-  description:
-    "На сторінці можна ознайомитись з контактними даними архітектурно-дизайнерського бюро ASTY",
-  alternates: {
-    canonical: app.url + "/contact",
-  },
+import { getTranslations } from "next-intl/server"
+import { getAlternates } from "@/lib/utils"
+
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await props.params
+  const t = await getTranslations({ locale, namespace: "ContactPage" })
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: getAlternates(locale, "/contact"),
+  }
 }
 
 export default function Contact() {

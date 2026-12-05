@@ -1,31 +1,37 @@
+import { useTranslations } from "next-intl"
 import { CategoryLink } from "@/lib/definitions"
+import { Link } from "@/lib/i18n/navigation"
 import { addMetadata } from "@/lib/utils"
 import Image from "next/image"
-import Link from "next/link"
 
-const categories: CategoryLink[] = [
+const categories: (Omit<CategoryLink, "name"> & { key: string })[] = [
   {
-    name: "Архітектура",
+    key: "architecture",
     image: "/images/categories/architecture.jpg",
     href: "/projects/architecture",
   },
   {
-    name: "Дизайн інтер’єру",
+    key: "interior",
     image: "/images/categories/interior.jpg",
     href: "/projects/interior",
   },
   {
-    name: "Комерція",
+    key: "commerce",
     image: "/images/categories/commerce.jpg",
     href: "/projects/commerce",
   },
 ]
 
 export default function Categories() {
+  const t = useTranslations("Categories")
+
   return (
     <div className="mx-auto grid max-w-xl auto-rows-fr grid-cols-1 md:max-w-none md:grid-cols-3 lg:max-w-none">
       {categories.map((category, index) => (
-        <Category key={index} category={category} />
+        <Category
+          key={index}
+          category={{ ...category, name: t(category.key) }}
+        />
       ))}
     </div>
   )

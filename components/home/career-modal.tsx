@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import Modal from "@/components/modal"
 import Input from "@/components/input"
 import { DialogTitle } from "@headlessui/react"
@@ -19,6 +20,8 @@ export default function CareerModal({
   setOpen: (open: boolean) => void
   setOpenThank: (open: boolean) => void
 }) {
+  const t = useTranslations()
+  const locale = useLocale()
   const [state, action] = useActionState(sendCareerEmail, {
     success: false,
     errors: {},
@@ -29,28 +32,33 @@ export default function CareerModal({
   return (
     <Modal open={open} setOpen={setOpen}>
       <form action={action}>
+        <input type="hidden" name="locale" value={locale} />
         <DialogTitle as="div">
           <Heading className="mb-9 md:max-w-87.5 xl:mb-20">
-            Приєднуйся до нашої команди!
+            {t("Career.modalHeading")}
           </Heading>
         </DialogTitle>
         <div className="grid grid-cols-1 gap-x-10 gap-y-7 md:mr-6 md:grid-cols-2 xl:mr-24 xl:gap-x-40">
           <Input
             name="name"
-            label="Імʼя"
+            label={t("Form.name")}
             required
             errors={state.errors?.name}
           />
           <Input
             name="email"
-            label="Пошта"
+            label={t("Form.email")}
             required
             errors={state.errors?.email}
           />
-          <Input name="phone" label="Телефон" errors={state.errors?.phone} />
+          <Input
+            name="phone"
+            label={t("Form.phone")}
+            errors={state.errors?.phone}
+          />
           <Input
             name="resume"
-            label="Завантажити резюме"
+            label={t("Form.resume")}
             labelClasses="hover:text-white underline underline-offset-[6px] decoration-1 cursor-pointer"
             type="file"
             accept="application/pdf"

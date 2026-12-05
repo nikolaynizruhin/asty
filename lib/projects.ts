@@ -27,24 +27,29 @@ export function getPreviousProject(project: Project): Project | undefined {
     : projects.at(project.id - 2)
 }
 
-export function getProjectDetails(project: Project): Detail[] {
+export function getProjectDetails(
+  project: Project,
+  t: (key: string) => string
+): Detail[] {
   const style =
-    project.category === "architecture" ? "Стиль архітектури" : "Стиль дизайну"
+    project.category === "architecture"
+      ? t("architectureStyle")
+      : t("designStyle")
 
   return [
     {
       icon: "geo-alt",
-      name: "Локація",
+      name: t("location"),
       value: project.location,
     },
     {
       icon: "houses",
-      name: "Площа",
+      name: t("area"),
       value: project.area,
     },
     {
       icon: "calendar3",
-      name: "Термін реалізації",
+      name: t("date"),
       value: project.date,
     },
     {
@@ -55,7 +60,10 @@ export function getProjectDetails(project: Project): Detail[] {
   ]
 }
 
-export function getProjectImages(project: Project): Image[] {
+export function getProjectImages(
+  project: Project,
+  getAlt: (number: number) => string
+): Image[] {
   return fs
     .readdirSync(process.cwd() + "/public/images/projects/" + project.slug)
     .filter((image) => image.endsWith(".jpg") && image !== "hero.jpg")
@@ -65,7 +73,7 @@ export function getProjectImages(project: Project): Image[] {
 
       return {
         src: "/images/projects/" + project.slug + "/" + image,
-        alt: addMetadata(`${project.title} - фото ${index + 1}`),
+        alt: addMetadata(getAlt(index + 1)),
         width: isLandscape ? 1920 : 1080,
         height: isLandscape ? 1080 : 1920,
         isLandscape,

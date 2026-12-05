@@ -1,6 +1,7 @@
 "use client"
 
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react"
+import { useTranslations } from "next-intl"
 import Icon from "./icon"
 
 export default function Modal({
@@ -12,6 +13,8 @@ export default function Modal({
   children: React.ReactNode
   setOpen: (open: boolean) => void
 }) {
+  const t = useTranslations("Modal")
+
   return (
     <Dialog className="relative z-20" open={open} onClose={setOpen}>
       <DialogBackdrop
@@ -30,7 +33,7 @@ export default function Modal({
                 className="text-white outline-hidden"
                 onClick={() => setOpen(false)}
               >
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{t("close")}</span>
                 <Icon
                   className="size-4 md:size-6"
                   name="x-lg"

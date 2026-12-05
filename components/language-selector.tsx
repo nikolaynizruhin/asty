@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { usePathname, useRouter } from "@/lib/i18n/navigation"
 import { routing } from "@/lib/i18n/routing"
 
@@ -11,6 +11,7 @@ export default function LanguageSelector({
   isDark?: boolean
   className?: string
 }) {
+  const t = useTranslations("Header")
   const current = useLocale()
   const pathname = usePathname()
   const router = useRouter()
@@ -21,7 +22,7 @@ export default function LanguageSelector({
     <div
       className={`flex items-center gap-2 ${className}`}
       role="group"
-      aria-label="Language"
+      aria-label={t("language")}
     >
       {routing.locales.map((locale, index) => (
         <span key={locale} className="flex items-center gap-2">

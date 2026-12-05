@@ -8,19 +8,20 @@ import { Link } from "@/lib/i18n/navigation"
 import LanguageSelector from "./language-selector"
 import Logo from "./logo"
 import SocialIcons from "./social-icons"
-import { Navigation } from "@/lib/definitions"
+import { useTranslations } from "next-intl"
 import app from "@/config/app"
 import company from "@/config/company"
 import { removeWhitespaces } from "@/lib/utils"
 
-const navigation: Navigation[] = [
-  { name: "Проєкти", href: "/projects" },
-  { name: "Про нас", href: "/#about" },
-  { name: "Кар’єра", href: "/#career" },
-  { name: "Контакти", href: "/contact" },
-]
+const navigation = [
+  { key: "projects", href: "/projects" },
+  { key: "about", href: "/#about" },
+  { key: "career", href: "/#career" },
+  { key: "contacts", href: "/contact" },
+] as const
 
 export default function Header({ isDark = false }: { isDark?: boolean }) {
+  const t = useTranslations("Header")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const close = () => setMobileMenuOpen(false)
   const open = () => setMobileMenuOpen(true)
@@ -43,7 +44,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
             className={`-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 ${isDark ? "text-[#333]" : "text-[#f2f2f2]"}`}
             onClick={open}
           >
-            <span className="sr-only">Open main menu</span>
+            <span className="sr-only">{t("openMenu")}</span>
             <Icon name="list" width={30} height={30} />
           </button>
         </div>
@@ -54,7 +55,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
               href={item.href}
               className={`text-sm font-bold whitespace-nowrap ${isDark ? "text-[#333]" : "text-white"}`}
             >
-              {item.name}
+              {t(item.key)}
             </Link>
           ))}
           <NextLink
@@ -84,7 +85,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
               className="-m-2.5 rounded-md p-2.5 text-[#f2f2f2]"
               onClick={close}
             >
-              <span className="sr-only">Close menu</span>
+              <span className="sr-only">{t("closeMenu")}</span>
               <Icon name="x-lg" width={24} height={24} />
             </button>
           </div>
@@ -97,7 +98,7 @@ export default function Header({ isDark = false }: { isDark?: boolean }) {
                   onClick={close}
                   className="block px-3 py-2 text-center text-2xl font-normal text-[#f2f2f2] hover:underline"
                 >
-                  {item.name}
+                  {t(item.key)}
                 </Link>
               ))}
               <NextLink

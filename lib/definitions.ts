@@ -12,11 +12,6 @@ export interface Contact {
   text: string
 }
 
-export interface Navigation {
-  name: string
-  href: string
-}
-
 export interface MediaObject {
   id?: number
   name: string
@@ -39,9 +34,8 @@ export interface CategoryLink {
 }
 
 export interface Filter {
-  name: string
+  key: "all" | Category
   href: string
-  isActive: (category?: Category) => boolean
 }
 
 export type Category = "architecture" | "interior" | "commerce"

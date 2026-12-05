@@ -8,7 +8,7 @@ import app from "@/config/app"
 import { addMetadata } from "@/lib/utils"
 import { NextIntlClientProvider } from "next-intl"
 import { routing } from "@/lib/i18n/routing"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 const circe = localFont({
   src: [
@@ -32,23 +32,27 @@ const circe = localFont({
   variable: "--font-circe",
 })
 
-export const metadata: Metadata = {
-  title: {
-    template: addMetadata("%s"),
-    default: app.name,
-  },
-  description:
-    "ASTY – архітектурно-дизайнерське бюро, яке працює в сфері дизайну інтер’єру та архітектури по всьому світі ➣ Коли кожний квадратний метр має значення",
-  openGraph: {
-    title: "Студія дизайну інтерʼєру ASTY",
-    description:
-      "ASTY – архітектурно-дизайнерське бюро, яке працює в сфері дизайну інтер’єру та архітектури по всьому світі",
-    url: app.url,
-    siteName: app.name,
-    images: [{ url: app.url + "/images/hero.jpg" }],
-    locale: "uk_UA",
-    type: "website",
-  },
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await props.params
+  const t = await getTranslations({ locale, namespace: "Meta" })
+
+  return {
+    title: {
+      template: addMetadata("%s"),
+      default: app.name,
+    },
+    description: t("description"),
+    openGraph: {
+      title: t("title"),
+      description: t("summary"),
+      siteName: app.name,
+      images: [{ url: app.url + "/images/hero.jpg" }],
+      locale: t("ogLocale"),
+      type: "website",
+    },
+  }
 }
 
 export function generateStaticParams() {

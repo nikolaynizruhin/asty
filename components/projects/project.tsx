@@ -1,7 +1,7 @@
 import { Project as ProjectType } from "@/lib/definitions"
 import { addMetadata } from "@/lib/utils"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/lib/i18n/navigation"
 
 export default function Project({ project }: { project: ProjectType }) {
   return (

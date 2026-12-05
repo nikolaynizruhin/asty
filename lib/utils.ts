@@ -2,6 +2,8 @@ import app from "@/config/app"
 import { Metadata } from "next"
 import { Category } from "./definitions"
 import { categories } from "./fixtures"
+import { getPathname } from "./i18n/navigation"
+import { routing } from "./i18n/routing"
 
 export async function getBuffer(file: File): Promise<Buffer> {
   const fileBuffer = await file.arrayBuffer()
@@ -41,4 +43,24 @@ export function isCategory(
   }
 
   return categories.includes(category)
+}
+
+export function getLocalizedUrl(locale: string, href: string): string {
+  return app.url + getPathname({ locale, href })
+}
+
+export function getAlternates(
+  locale: string,
+  href: string
+): NonNullable<Metadata["alternates"]> {
+  const languages: Record<string, string> = Object.fromEntries(
+    routing.locales.map((alternate) => [
+      alternate,
+      getLocalizedUrl(alternate, href),
+    ])
+  )
+
+  languages["x-default"] = getLocalizedUrl(routing.defaultLocale, href)
+
+  return { canonical: getLocalizedUrl(locale, href), languages }
 }

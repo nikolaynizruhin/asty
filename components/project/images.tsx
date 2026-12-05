@@ -1,7 +1,16 @@
+import { useTranslations } from "next-intl"
 import { Project } from "@/lib/definitions"
 import Heading from "@/components/heading"
 import ProjectImage from "./project-image"
 import { getProjectImages } from "@/lib/projects"
+
+function useProjectImages(project: Project) {
+  const t = useTranslations("Project")
+
+  return getProjectImages(project, (number) =>
+    t("photoAlt", { title: project.title, number })
+  )
+}
 
 export default function Images({ project }: { project: Project }) {
   return (
@@ -18,9 +27,11 @@ export default function Images({ project }: { project: Project }) {
 }
 
 function LandscapeImages({ project }: { project: Project }) {
+  const images = useProjectImages(project)
+
   return (
     <>
-      {getProjectImages(project).map((image, index) => (
+      {images.map((image, index) => (
         <ProjectImage key={index} image={image} />
       ))}
     </>
@@ -28,7 +39,8 @@ function LandscapeImages({ project }: { project: Project }) {
 }
 
 function PortraitImages({ project }: { project: Project }) {
-  const images = getProjectImages(project)
+  const t = useTranslations("Project")
+  const images = useProjectImages(project)
 
   return (
     <>
@@ -37,7 +49,7 @@ function PortraitImages({ project }: { project: Project }) {
       ))}
       <div className="flex flex-col justify-center py-10 md:px-10 md:py-0 lg:px-28">
         <Heading className="mb-7" isDark>
-          Опис
+          {t("overview")}
         </Heading>
         <p className="font-light">{project.overview}</p>
       </div>
