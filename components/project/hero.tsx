@@ -14,6 +14,7 @@ export default function Hero({ project }: { project: Project }) {
           alt={addMetadata(project.title)}
           width="1440"
           height="748"
+          sizes="100vw"
           loading="eager"
           className="absolute inset-0 -z-10 h-full w-full object-cover brightness-30"
         />

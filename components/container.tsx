@@ -1,6 +1,6 @@
 export default function Container({
   children,
-  className,
+  className = "",
 }: {
   className?: string
   children: React.ReactNode

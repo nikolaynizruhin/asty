@@ -1,6 +1,6 @@
 export default function Errors({
   errors,
-  className,
+  className = "",
 }: {
   errors?: string[]
   className?: string

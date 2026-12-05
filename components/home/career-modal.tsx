@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import Modal from "@/components/modal"
 import Input from "@/components/input"
@@ -22,6 +22,7 @@ export default function CareerModal({
 }) {
   const t = useTranslations()
   const locale = useLocale()
+  const [fileName, setFileName] = useState("")
   const [state, action] = useActionState(sendCareerEmail, {
     success: false,
     errors: {},
@@ -31,7 +32,7 @@ export default function CareerModal({
 
   return (
     <Modal open={open} setOpen={setOpen}>
-      <form action={action}>
+      <form action={action} onReset={() => setFileName("")}>
         <input type="hidden" name="locale" value={locale} />
         <DialogTitle as="div">
           <Heading className="mb-9 md:max-w-87.5 xl:mb-20">
@@ -63,6 +64,10 @@ export default function CareerModal({
             type="file"
             accept="application/pdf"
             required
+            fileName={fileName}
+            onChange={(event) =>
+              setFileName(event.target.files?.[0]?.name ?? "")
+            }
             errors={state.errors?.resume}
           />
         </div>

@@ -3,7 +3,7 @@ export default function Title({
   className = "",
 }: {
   text: string
-  className: string
+  className?: string
 }) {
   return (
     <h1

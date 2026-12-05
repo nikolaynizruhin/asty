@@ -18,6 +18,7 @@ export default function Project({ project }: { project: ProjectType }) {
         src={`/images/projects/${project.slug}/hero.jpg`}
         width="325"
         height="232"
+        sizes="(min-width: 768px) 25vw, (min-width: 550px) 518px, 100vw"
         alt={addMetadata(project.name)}
       />
     </Link>

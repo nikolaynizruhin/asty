@@ -23,6 +23,7 @@ export default function Services() {
           alt={addMetadata(t("alt"))}
           width="1440"
           height="768"
+          sizes="100vw"
           className="absolute inset-0 -z-10 h-full w-full object-cover brightness-25"
         />
         <Container className="py-14 md:py-28 xl:py-48">

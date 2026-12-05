@@ -7,7 +7,7 @@ import company from "@/config/company"
 import { removeWhitespaces } from "@/lib/utils"
 
 export default function Contact({
-  className,
+  className = "",
   asPage = false,
 }: {
   className?: string

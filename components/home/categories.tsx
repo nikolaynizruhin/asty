@@ -45,6 +45,7 @@ function Category({ category }: { category: CategoryLink }) {
           src={category.image}
           width="720"
           height="1280"
+          sizes="(min-width: 768px) 33vw, (min-width: 576px) 576px, 100vw"
           alt={addMetadata(category.name)}
           loading="eager"
           className="absolute inset-0 -z-10 h-full w-full object-cover brightness-30"
